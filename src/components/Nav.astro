@@ -6,6 +6,8 @@
     <div class="nav-logo-mark">Q</div>
     <span class="nav-logo-text">Qura</span>
   </a>
+
+  <!-- Desktop links -->
   <div class="nav-links">
     <a href="#beneficios">Beneficios</a>
     <a href="#como-funciona">Cómo funciona</a>
@@ -18,10 +20,59 @@
       Registrarme gratis
     </button>
   </div>
+
+  <!-- Hamburger button (mobile only) -->
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<!-- Mobile drawer -->
+<div class="nav-overlay" id="nav-overlay"></div>
+<div class="nav-drawer" id="nav-drawer">
+  <a href="#beneficios" class="nav-drawer-link">Beneficios</a>
+  <a href="#como-funciona" class="nav-drawer-link">Cómo funciona</a>
+  <a href="#seguridad" class="nav-drawer-link">Seguridad</a>
+  <a href="#planes" class="nav-drawer-link">Planes</a>
+  <button
+    class="nav-cta nav-drawer-cta"
+    onclick="closeDrawer(); document.getElementById('registro').scrollIntoView({behavior:'smooth'})"
+  >
+    Registrarme gratis
+  </button>
+</div>
+
 <script>
-  const nav = document.getElementById('main-nav');
+  const nav       = document.getElementById('main-nav');
+  const hamburger = document.getElementById('nav-hamburger');
+  const drawer    = document.getElementById('nav-drawer');
+  const overlay   = document.getElementById('nav-overlay');
+
+  function openDrawer() {
+    drawer?.classList.add('open');
+    overlay?.classList.add('open');
+    hamburger?.classList.add('open');
+    hamburger?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    drawer?.classList.remove('open');
+    overlay?.classList.remove('open');
+    hamburger?.classList.remove('open');
+    hamburger?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburger?.addEventListener('click', () => {
+    drawer?.classList.contains('open') ? closeDrawer() : openDrawer();
+  });
+  overlay?.addEventListener('click', closeDrawer);
+
+  // Close drawer when a drawer link is clicked
+  document.querySelectorAll('.nav-drawer-link').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
   const update = () => nav?.classList.toggle('scrolled', window.scrollY > 48);
   window.addEventListener('scroll', update, { passive: true });
   update();

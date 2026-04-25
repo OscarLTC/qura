@@ -881,3 +881,156 @@ footer {
 .fade-in   { animation: fadeInUp 0.7s var(--ease-out-expo) forwards; }
 .fade-in-2 { animation: fadeInUp 0.7s 0.18s var(--ease-out-expo) forwards; opacity: 0; }
 .fade-in-3 { animation: fadeInUp 0.7s 0.34s var(--ease-out-expo) forwards; opacity: 0; }
+
+/* ─── NAV HAMBURGER & DRAWER ─────────────────────────────────────────────── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px;
+  width: 40px; height: 40px;
+  background: none; border: none; cursor: pointer;
+  padding: 4px; border-radius: 8px;
+  transition: background 0.2s;
+}
+.nav-hamburger:hover { background: oklch(1 0 0 / 0.08); }
+nav.scrolled .nav-hamburger:hover { background: oklch(0 0 0 / 0.06); }
+.nav-hamburger span {
+  display: block; width: 22px; height: 2px; border-radius: 2px;
+  background: white;
+  transition: transform 0.35s var(--ease-out-expo), opacity 0.25s, width 0.25s;
+  transform-origin: center;
+}
+nav.scrolled .nav-hamburger span { background: var(--text); }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Overlay */
+.nav-overlay {
+  display: none; position: fixed; inset: 0; z-index: 98;
+  background: oklch(0 0 0 / 0.55);
+  opacity: 0; transition: opacity 0.35s;
+  backdrop-filter: blur(2px);
+}
+.nav-overlay.open { opacity: 1; }
+
+/* Drawer */
+.nav-drawer {
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; z-index: 99;
+  width: min(320px, 85vw);
+  background: var(--dark2);
+  border-left: 1px solid oklch(1 0 0 / 0.08);
+  padding: 80px 28px 40px;
+  flex-direction: column; gap: 4px;
+  transform: translateX(100%);
+  transition: transform 0.4s var(--ease-out-expo);
+  box-shadow: -16px 0 48px oklch(0 0 0 / 0.4);
+  overflow-y: auto;
+}
+.nav-drawer.open { transform: translateX(0); }
+.nav-drawer-link {
+  display: block; padding: 14px 16px;
+  font-size: 16px; font-weight: 500; color: oklch(1 0 0 / 0.75);
+  text-decoration: none; border-radius: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-drawer-link:hover { background: oklch(1 0 0 / 0.07); color: white; }
+.nav-drawer-cta { width: 100%; margin-top: 16px; text-align: center; }
+
+/* ─── RESPONSIVE: Tablet ≤900px ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* Nav */
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-overlay,
+  .nav-drawer { display: flex; }
+
+  /* Hero — stacked */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 6% 60px;
+    text-align: center;
+    min-height: auto;
+  }
+  .hero-content { padding: 0; }
+  .hero-badge { margin-left: auto; margin-right: auto; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+  .hero-stats { justify-content: center; gap: 24px; }
+  .hero-visual { margin-top: 48px; }
+  .hero-card { max-width: 400px; }
+
+  /* Problema */
+  .problema-grid { grid-template-columns: 1fr; gap: 36px; }
+
+  /* Beneficios */
+  .beneficios-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Cómo funciona */
+  .pasos-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Seguridad */
+  .seguridad-layout { grid-template-columns: 1fr; gap: 40px; }
+
+  /* Planes */
+  .planes-grid { grid-template-columns: 1fr; gap: 20px; max-width: 420px; margin: 0 auto; }
+  .plan-card.featured { transform: none; }
+
+  /* Testimonios */
+  .test-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Section padding */
+  .section { padding: 72px 6%; }
+  .cta-final { padding: 72px 6%; }
+}
+
+/* ─── RESPONSIVE: Mobile ≤640px ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Nav */
+  nav { padding: 0 5%; }
+
+  /* Hero */
+  .hero { padding: 48px 5% 52px; }
+  .hero h1 { font-size: clamp(30px, 8vw, 42px); }
+  .hero p { font-size: 15px; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
+  .hero-visual { display: none; } /* card muy grande en mobile pequeno; ocultar visualmente */
+
+  /* Sections */
+  .section { padding: 60px 5%; }
+  .cta-final { padding: 60px 5%; }
+  .section-title { font-size: clamp(24px, 6vw, 36px); }
+
+  /* Problema */
+  .pain-quote { padding: 28px 24px; }
+  .pain-quote-text { font-size: 17px; }
+
+  /* Beneficios */
+  .beneficios-grid { grid-template-columns: 1fr; }
+
+  /* Cómo funciona */
+  .pasos-grid { grid-template-columns: 1fr; }
+
+  /* Seguridad */
+  .seg-shield { padding: 28px 20px; }
+
+  /* Planes */
+  .planes-grid { max-width: 100%; }
+
+  /* Testimonios */
+  .test-grid { grid-template-columns: 1fr; }
+
+  /* FAQ */
+  .faq-q { font-size: 14px; }
+
+  /* CTA form */
+  .form-wrapper { padding: 28px 22px; }
+
+  /* Footer */
+  footer {
+    flex-direction: column; align-items: flex-start; gap: 16px;
+    padding: 32px 5%;
+  }
+  .footer-links { flex-wrap: wrap; gap: 16px; }
+}
+
