@@ -1,0 +1,28 @@
+---
+---
+
+<nav id="main-nav">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-mark">Q</div>
+    <span class="nav-logo-text">Qura</span>
+  </a>
+  <div class="nav-links">
+    <a href="#beneficios">Beneficios</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#seguridad">Seguridad</a>
+    <a href="#planes">Planes</a>
+    <button
+      class="nav-cta"
+      onclick="document.getElementById('registro').scrollIntoView({behavior:'smooth'})"
+    >
+      Registrarme gratis
+    </button>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  const update = () => nav?.classList.toggle('scrolled', window.scrollY > 48);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+</script>

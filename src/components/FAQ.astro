@@ -1,0 +1,99 @@
+---
+---
+
+<section class="section" id="faq" style="background:var(--white)">
+  <div class="text-center" style="margin-bottom:48px">
+    <div class="section-tag">Preguntas frecuentes</div>
+    <h2 class="section-title serif" style="max-width:100%;margin:0 auto">
+      Todo lo que un médico suele preguntar
+    </h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item open">
+      <button class="faq-q" data-faq>
+        ¿Qura reemplaza mi sistema de gestión actual?
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        No necesariamente. Qura está diseñada para complementar lo que ya usas.
+        Si usas WhatsApp para coordinar, Qura lo reemplaza con algo mucho mejor.
+        Si tienes un sistema de historia clínica en tu clínica, Qura convive con
+        él — te da visibilidad y nuevos pacientes, sin interferir con tus
+        herramientas internas.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" data-faq>
+        ¿Cuánto tiempo toma la verificación de mi CMP?
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        Entre 24 y 48 horas hábiles. Nuestro equipo valida tu número de CMP
+        directamente con el Colegio Médico del Perú para confirmar que tu
+        habilitación esté vigente. Si hay algún problema, te contactamos
+        directamente para resolverlo.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" data-faq>
+        ¿Qura me obliga a exclusividad? ¿Puedo estar en otras plataformas?
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        No existe ningún acuerdo de exclusividad. Puedes estar en Qura y en
+        cualquier otra plataforma que quieras. Tus pacientes son tuyos — si
+        conseguiste un paciente a través de Qura, el historial de esa relación
+        médico-paciente es tuyo y siempre lo será.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" data-faq>
+        ¿Qué pasa si un paciente cancela a última hora?
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        Tú defines la política de cancelación de tu consulta: con qué
+        anticipación aceptas cancelaciones y si aplicas o no un cobro parcial.
+        Qura hace cumplir esas reglas automáticamente y protege tu tiempo. Los
+        pacientes son notificados claramente antes de reservar.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" data-faq>
+        ¿La receta digital tiene validez legal en Perú?
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        Qura genera recetas digitales alineadas con la Resolución Ministerial N°
+        079-2022-MINSA y la Directiva Administrativa N° 323-MINSA/DIGEMID. Las
+        recetas incluyen tus datos profesionales, CMP y un código QR
+        verificable. Para medicamentos controlados, la regulación aún exige
+        receta física — te alertamos cuando aplica.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" data-faq>
+        ¿Cuándo y cómo recibo mis pagos?
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        Los pagos procesados por Qura (cuando el paciente paga online) se
+        transfieren a tu cuenta bancaria semanalmente, descontando únicamente la
+        comisión correspondiente a tu plan. Si el paciente paga directamente en
+        tu consultorio, ese dinero es tuyo al momento — Qura no toca esa
+        transacción.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-faq]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item') as HTMLElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
