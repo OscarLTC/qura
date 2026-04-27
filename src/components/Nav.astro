@@ -7,39 +7,30 @@
     <span class="nav-logo-text">Qura</span>
   </a>
 
-  <!-- Desktop links -->
   <div class="nav-links">
     <a href="#beneficios">Beneficios</a>
     <a href="#como-funciona">Cómo funciona</a>
     <a href="#seguridad">Seguridad</a>
     <a href="#planes">Planes</a>
-    <button
-      class="nav-cta"
-      onclick="document.getElementById('registro').scrollIntoView({behavior:'smooth'})"
-    >
+    <a href="#registro" class="nav-cta" id="nav-cta-desktop">
       Registrarme gratis
-    </button>
+    </a>
   </div>
 
-  <!-- Hamburger button (mobile only) -->
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
-<!-- Mobile drawer -->
 <div class="nav-overlay" id="nav-overlay"></div>
 <div class="nav-drawer" id="nav-drawer">
   <a href="#beneficios" class="nav-drawer-link">Beneficios</a>
   <a href="#como-funciona" class="nav-drawer-link">Cómo funciona</a>
   <a href="#seguridad" class="nav-drawer-link">Seguridad</a>
   <a href="#planes" class="nav-drawer-link">Planes</a>
-  <button
-    class="nav-cta nav-drawer-cta"
-    onclick="closeDrawer(); document.getElementById('registro').scrollIntoView({behavior:'smooth'})"
-  >
+  <a href="#registro" class="nav-cta nav-drawer-cta nav-drawer-link">
     Registrarme gratis
-  </button>
+  </a>
 </div>
 
 <script>
@@ -68,7 +59,6 @@
   });
   overlay?.addEventListener('click', closeDrawer);
 
-  // Close drawer when a drawer link is clicked
   document.querySelectorAll('.nav-drawer-link').forEach(link => {
     link.addEventListener('click', closeDrawer);
   });
@@ -76,4 +66,34 @@
   const update = () => nav?.classList.toggle('scrolled', window.scrollY > 48);
   window.addEventListener('scroll', update, { passive: true });
   update();
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = (anchor as HTMLAnchorElement).getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+
+      const targetY = (target as HTMLElement).getBoundingClientRect().top + window.scrollY - 64;
+      const startY  = window.scrollY;
+      const diff    = targetY - startY;
+      const duration = 600;
+      let startTime: number | null = null;
+
+      function ease(t: number) {
+        return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+      }
+
+      function step(timestamp: number) {
+        if (!startTime) startTime = timestamp;
+        const elapsed  = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        window.scrollTo(0, startY + diff * ease(progress));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    });
+  });
 </script>
