@@ -13,63 +13,145 @@
   </div>
   <div class="form-wrapper">
     <div class="form-title">Crear mi perfil médico</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div class="form-group">
-        <label class="form-label">Nombre</label>
-        <input class="form-input" type="text" placeholder="Dr. / Dra." />
+    <form id="registro-form" novalidate>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="f-nombre">Nombre</label>
+          <input id="f-nombre" class="form-input" type="text" placeholder="Dr. / Dra." required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-apellido">Apellidos</label>
+          <input id="f-apellido" class="form-input" type="text" placeholder="Apellido" required />
+        </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Apellidos</label>
-        <input class="form-input" type="text" placeholder="Apellido" />
+        <label class="form-label" for="f-email">Correo profesional</label>
+        <input id="f-email" class="form-input" type="email" placeholder="tu@correo.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-tel">Teléfono / WhatsApp</label>
+        <input id="f-tel" class="form-input" type="tel" placeholder="+51 999 000 000" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-cmp">Número de CMP</label>
+        <input id="f-cmp" class="form-input" type="text" placeholder="CMP 00000" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-especialidad">Especialidad principal</label>
+        <select id="f-especialidad" class="form-select" required>
+          <option value="">Selecciona tu especialidad</option>
+          <option>Medicina General</option>
+          <option>Dermatología</option>
+          <option>Pediatría</option>
+          <option>Psicología</option>
+          <option>Nutrición</option>
+          <option>Ginecología</option>
+          <option>Cardiología</option>
+          <option>Traumatología</option>
+          <option>Neurología</option>
+          <option>Otra especialidad</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-distrito">¿Dónde atiendes?</label>
+        <select id="f-distrito" class="form-select" required>
+          <option value="">Distrito principal</option>
+          <option>Miraflores</option>
+          <option>San Isidro</option>
+          <option>Surco</option>
+          <option>San Borja</option>
+          <option>La Molina</option>
+          <option>Jesús María</option>
+          <option>Magdalena</option>
+          <option>San Miguel</option>
+          <option>Otro distrito</option>
+        </select>
+      </div>
+      <button class="form-submit" id="form-submit-btn" type="submit">
+        Crear mi perfil gratis →
+      </button>
+    </form>
+
+    <div id="form-success" style="display:none; text-align:center; padding: 20px 0;">
+      <div style="font-size:40px;margin-bottom:16px">✅</div>
+      <div style="font-size:18px;font-weight:600;color:white;margin-bottom:10px">
+        ¡Registro recibido!
+      </div>
+      <div style="font-size:14px;color:oklch(1 0 0 / 0.55);line-height:1.7">
+        Te contactaremos en menos de 48 horas para verificar tu CMP y activar tu perfil.
       </div>
     </div>
-    <div class="form-group">
-      <label class="form-label">Correo profesional</label>
-      <input class="form-input" type="email" placeholder="tu@correo.com" />
-    </div>
-    <div class="form-group">
-      <label class="form-label">Teléfono / WhatsApp</label>
-      <input class="form-input" type="tel" placeholder="+51 999 000 000" />
-    </div>
-    <div class="form-group">
-      <label class="form-label">Número de CMP</label>
-      <input class="form-input" type="text" placeholder="CMP 00000" />
-    </div>
-    <div class="form-group">
-      <label class="form-label">Especialidad principal</label>
-      <select class="form-select">
-        <option value="">Selecciona tu especialidad</option>
-        <option>Medicina General</option>
-        <option>Dermatología</option>
-        <option>Pediatría</option>
-        <option>Psicología</option>
-        <option>Nutrición</option>
-        <option>Ginecología</option>
-        <option>Cardiología</option>
-        <option>Traumatología</option>
-        <option>Neurología</option>
-        <option>Otra especialidad</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label class="form-label">¿Dónde atiendes?</label>
-      <select class="form-select">
-        <option value="">Distrito principal</option>
-        <option>Miraflores</option>
-        <option>San Isidro</option>
-        <option>Surco</option>
-        <option>San Borja</option>
-        <option>La Molina</option>
-        <option>Jesús María</option>
-        <option>Magdalena</option>
-        <option>San Miguel</option>
-        <option>Otro distrito</option>
-      </select>
-    </div>
-    <button class="form-submit">Crear mi perfil gratis →</button>
+
     <div class="form-privacy">
       Al registrarte aceptas los Términos de uso y la Política de privacidad de
       Qura. Tus datos son solo para crear tu perfil — nunca los compartimos.
     </div>
   </div>
 </section>
+
+<style>
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 480px) {
+    .form-row-2 { grid-template-columns: 1fr; }
+  }
+  .form-input.error,
+  .form-select.error {
+    border-color: oklch(0.65 0.22 25) !important;
+    box-shadow: 0 0 0 3px oklch(0.65 0.22 25 / 0.18) !important;
+  }
+  .form-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+</style>
+
+<script>
+  const form      = document.getElementById('registro-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
+  const success   = document.getElementById('form-success') as HTMLElement | null;
+
+  function validateField(el: HTMLInputElement | HTMLSelectElement): boolean {
+    const isEmpty = el.value.trim() === '' || el.value === '';
+    const isEmailInvalid = el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+    const invalid = isEmpty || isEmailInvalid;
+    el.classList.toggle('error', invalid);
+    return !invalid;
+  }
+
+  form?.querySelectorAll('.form-input, .form-select').forEach(el => {
+    el.addEventListener('blur', () => validateField(el as HTMLInputElement));
+    el.addEventListener('input', () => {
+      if (el.classList.contains('error')) validateField(el as HTMLInputElement);
+    });
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const fields = Array.from(form.querySelectorAll('.form-input, .form-select')) as (HTMLInputElement | HTMLSelectElement)[];
+    const allValid = fields.map(validateField).every(Boolean);
+    if (!allValid) {
+      const firstError = form.querySelector('.error') as HTMLElement | null;
+      if (firstError) {
+        const top = firstError.getBoundingClientRect().top + window.scrollY - 120;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando…';
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 1200));
+
+    form.style.display = 'none';
+    if (success) success.style.display = 'block';
+  });
+</script>

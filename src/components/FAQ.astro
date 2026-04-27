@@ -9,8 +9,9 @@
     </h2>
   </div>
   <div class="faq-list">
+
     <div class="faq-item open">
-      <button class="faq-q" data-faq>
+      <button class="faq-q" data-faq aria-expanded="true">
         ¿Qura reemplaza mi sistema de gestión actual?
         <span class="arrow">+</span>
       </button>
@@ -22,8 +23,9 @@
         herramientas internas.
       </div>
     </div>
+
     <div class="faq-item">
-      <button class="faq-q" data-faq>
+      <button class="faq-q" data-faq aria-expanded="false">
         ¿Cuánto tiempo toma la verificación de mi CMP?
         <span class="arrow">+</span>
       </button>
@@ -34,8 +36,9 @@
         directamente para resolverlo.
       </div>
     </div>
+
     <div class="faq-item">
-      <button class="faq-q" data-faq>
+      <button class="faq-q" data-faq aria-expanded="false">
         ¿Qura me obliga a exclusividad? ¿Puedo estar en otras plataformas?
         <span class="arrow">+</span>
       </button>
@@ -46,8 +49,9 @@
         médico-paciente es tuyo y siempre lo será.
       </div>
     </div>
+
     <div class="faq-item">
-      <button class="faq-q" data-faq>
+      <button class="faq-q" data-faq aria-expanded="false">
         ¿Qué pasa si un paciente cancela a última hora?
         <span class="arrow">+</span>
       </button>
@@ -58,8 +62,9 @@
         pacientes son notificados claramente antes de reservar.
       </div>
     </div>
+
     <div class="faq-item">
-      <button class="faq-q" data-faq>
+      <button class="faq-q" data-faq aria-expanded="false">
         ¿La receta digital tiene validez legal en Perú?
         <span class="arrow">+</span>
       </button>
@@ -71,8 +76,9 @@
         receta física — te alertamos cuando aplica.
       </div>
     </div>
+
     <div class="faq-item">
-      <button class="faq-q" data-faq>
+      <button class="faq-q" data-faq aria-expanded="false">
         ¿Cuándo y cómo recibo mis pagos?
         <span class="arrow">+</span>
       </button>
@@ -84,16 +90,43 @@
         transacción.
       </div>
     </div>
+
   </div>
 </section>
 
 <script>
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const answer = item.querySelector('.faq-a') as HTMLElement | null;
+    if (!answer) return;
+    if (item.classList.contains('open')) {
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    } else {
+      answer.style.maxHeight = '0';
+    }
+  });
+
   document.querySelectorAll('[data-faq]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item') as HTMLElement;
+      const item = btn.closest('.faq-item') as HTMLElement | null;
+      if (!item) return;
+      const answer = item.querySelector('.faq-a') as HTMLElement | null;
+      if (!answer) return;
+
       const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+
+      document.querySelectorAll('.faq-item').forEach((i) => {
+        const a = i.querySelector('.faq-a') as HTMLElement | null;
+        const b = i.querySelector('[data-faq]');
+        i.classList.remove('open');
+        b?.setAttribute('aria-expanded', 'false');
+        if (a) a.style.maxHeight = '0';
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
     });
   });
 </script>
